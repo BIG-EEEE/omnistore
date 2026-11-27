@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+/* OmniStore design tokens.
+   One graphite ramp (light), black as the strong colour, orange as the single accent (the Cadence brand colour).
+   White text only sits on black or --color-accent-strong (5.4:1). Type: Hanken Grotesk, 400 to 600. */
+@theme {
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #ececeb;
+  --color-surface: #f7f7f6;
+  --color-card: #f3f3f2;
+  --color-panel: #d5d5d3;
+  --color-tile: #e4e4e2;
+  --color-line: rgb(24 24 23 / 0.1);
+  --color-ink: #121211;
+  --color-muted: #6b6b68;
+  --color-accent: #ea580c;
+  --color-accent-strong: #c2410c;
+
+  --shadow-float: 0 1px 2px rgb(18 18 17 / 0.05), 0 12px 32px -12px rgb(18 18 17 / 0.18);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: 8px; }
+  input { font-size: 16px; } /* iOS zooms into fields under 16px */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Tokens used by the clothing rail component (shadcn-style names), mapped onto this store's palette. */
+@theme static {
+  --color-background: #f3f3f2;
+  --color-foreground: #121211;
+  --color-muted-foreground: #6b6b68;
+  --color-card-foreground: #121211;
+  --color-border: rgba(18, 18, 17, 0.12);
+  --color-ring: #121211;
+}
