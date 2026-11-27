@@ -12,6 +12,7 @@ React 18, Vite 5, JavaScript (JSX), Tailwind CSS v4, Framer Motion, lucide-react
 - Product grid (9 products) with wishlist heart, rating and an add-to-cart button
 - Cart drawer with quantity controls, remove and a running subtotal (state lives in `App`, passed down as props)
 - Clothing line: pieces hanging from a rail on hangers; brush along it, drag a hanger, click to lift a piece and turn it to see the back (keyboard: arrows, Home, End, Enter, Esc)
+- "On sale" badge on cards whose product has `onSale: true`
 - Image fallback when a source fails to load
 
 ## Run locally

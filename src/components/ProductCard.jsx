@@ -8,7 +8,7 @@ import { cn, money } from '../lib/utils'
    turns black, like the "On" card in the smart-home reference, and shows how many are in. Every word and number comes
    from the product prop. */
 export default function ProductCard({ product, onAdd, qty = 0 }) {
-  const { title, price, category, image, rating } = product
+  const { title, price, category, image, rating, onSale } = product
   const [saved, setSaved] = useState(false)
   const [flash, setFlash] = useState(false)
   const inCart = qty > 0
@@ -23,6 +23,7 @@ export default function ProductCard({ product, onAdd, qty = 0 }) {
     <article className={cn('group flex flex-col rounded-[1.75rem] p-3 transition-colors duration-300', inCart ? 'bg-ink text-white' : 'bg-card')}>
       <div className="relative aspect-[1/1.02] overflow-hidden rounded-[1.25rem] bg-tile">
         <SmartImage src={image} alt={title} className={cn('size-full', product.cutout ? 'object-contain p-5' : 'object-cover')} />
+        {onSale && <span className="absolute left-2.5 top-2.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-white">On sale</span>}
         <button
           type="button"
           onClick={() => setSaved((v) => !v)}
