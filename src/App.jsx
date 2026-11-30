@@ -31,6 +31,11 @@ export default function App() {
   const inc = (id) => setCart((c) => c.map((i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i)))
   const dec = (id) => setCart((c) => c.map((i) => (i.id === id ? { ...i, qty: i.qty - 1 } : i)).filter((i) => i.qty > 0))
   const remove = (id) => setCart((c) => c.filter((i) => i.id !== id))
+  // The "Clear search" button in the empty state disappears when clicked, so hand focus back to the visible search field.
+  const clearSearch = () => {
+    setQuery('')
+    ;[...document.querySelectorAll('input[type="search"]')].find((el) => el.offsetParent)?.focus()
+  }
 
   return (
     <div id="top">
@@ -45,7 +50,7 @@ export default function App() {
             <h2 className="text-2xl font-medium tracking-tight">{text ? `Results for "${query.trim()}"` : active === 'All' ? 'All gadgets' : active}</h2>
             <span className="text-sm tabular-nums text-muted">{visible.length}</span>
           </div>
-          <ProductGrid products={visible} onAdd={addToCart} cartQty={cartQty} query={query.trim()} category={active} onClearSearch={() => setQuery('')} />
+          <ProductGrid products={visible} onAdd={addToCart} cartQty={cartQty} query={query.trim()} category={active} onClearSearch={clearSearch} />
         </section>
         <ClothingSection />
       </main>

@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Command, Search, X } from 'lucide-react'
 import { cn } from '../../lib/utils'
-import { motionTransitions } from '../../lib/motion'
 
-/* Port of EasyUI "Expandable Search" (easyui.site, MIT): a compact pill that widens on focus, with a clear button and a
-   shortcut hint. Light theme, controlled by the parent (value / onChange). The hint is real: Ctrl or Cmd + K focuses it. */
-export default function ExpandableSearch({ value, onChange, placeholder = 'Search gadgets', collapsedWidth = 176, expandedWidth = 300, className }) {
+/* Search pill adapted from EasyUI "Expandable Search" (easyui.site, MIT). It no longer changes width on focus, so nothing
+   next to it moves: focus shows as a white fill and a ring instead. Controlled by the parent (value / onChange); the
+   parent sets the width through className. The shortcut hint is real: Ctrl or Cmd + K focuses the field. */
+export default function ExpandableSearch({ value, onChange, placeholder = 'Search gadgets', className }) {
   const [focused, setFocused] = useState(false)
   const inputRef = useRef(null)
-  const expanded = focused || value !== ''
 
   useEffect(() => {
     const onKey = (e) => {
@@ -23,12 +22,14 @@ export default function ExpandableSearch({ value, onChange, placeholder = 'Searc
   }, [])
 
   return (
-    <motion.div
+    <div
       role="search"
-      animate={{ width: expanded ? expandedWidth : collapsedWidth }}
-      transition={motionTransitions.springSnappy}
       onClick={() => inputRef.current?.focus()}
-      className={cn('flex h-11 max-w-full cursor-text items-center rounded-full px-4 transition-colors duration-200', expanded ? 'bg-white shadow-float' : 'bg-surface', className)}
+      className={cn(
+        'flex h-11 min-w-0 cursor-text items-center rounded-full px-4 ring-1 transition-[background-color,box-shadow] duration-200',
+        focused ? 'bg-white shadow-float ring-ink/15' : 'bg-surface ring-transparent',
+        className,
+      )}
     >
       <Search className="mr-2.5 size-4 shrink-0 text-muted" strokeWidth={1.75} aria-hidden="true" />
       <input
@@ -38,7 +39,7 @@ export default function ExpandableSearch({ value, onChange, placeholder = 'Searc
         onChange={(e) => onChange(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        placeholder={expanded ? placeholder : 'Search'}
+        placeholder={placeholder}
         aria-label="Search gadgets"
         className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
       />
@@ -73,6 +74,6 @@ export default function ExpandableSearch({ value, onChange, placeholder = 'Searc
           </motion.span>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   )
 }

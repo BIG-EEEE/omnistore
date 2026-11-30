@@ -6,7 +6,7 @@ A multi-category, single-store e-commerce storefront, built for the SkillMe inte
 React 18, Vite 5, JavaScript (JSX), Tailwind CSS v4, Framer Motion, lucide-react, npm.
 
 ## Week 1 features
-- Responsive header with an expandable search (Ctrl/Cmd + K) that filters the products as you type, a cart pill and a mobile menu
+- Responsive header with a search pill (Ctrl/Cmd + K) that filters the products as you type, a cart pill and a mobile menu
 - Hero: the Vespa Rally 200 as a cut-out breaking out of a curved panel
 - "Shop by category" circles that double as the product filter
 - Product grid (9 products) with wishlist heart, rating and an add-to-cart button
@@ -25,6 +25,22 @@ All state lives in `App.jsx` (`useState`) and reaches the components through pro
 - **Checkout** is a disabled placeholder. It is a later milestone, not part of Week 2.
 
 Not part of Week 2 and not built: API data, routing, product pages, context, localStorage, checkout.
+
+### Week 2 screenshots
+Adding products: the header count updates and each card shows how many are in the cart (1 iPhone, 2 headphones = 3 items).
+
+![Add to cart and the live header count](screenshots/week2-1-add-to-cart.png)
+
+The cart drawer: quantity controls, remove buttons, line prices and the live subtotal. Checkout is a disabled placeholder.
+
+![Cart drawer with quantity controls and subtotal](screenshots/week2-2-cart-drawer.png)
+
+Search and category filter together: Gaming selected, "headphone" typed, one result.
+
+![Search combined with a category filter](screenshots/week2-3-search-and-filter.png)
+
+### Header
+The search is a fixed-width pill, so focusing or typing never moves the links or the logo (focus shows as a white fill and a ring). The logo stays centred; the full link row shows from 1440px up, and below that the menu button opens the links.
 
 ## Run locally
 ```bash
@@ -48,7 +64,7 @@ Every component lives in its own file and receives its data through props; the d
 
 ## Design notes
 - Quiet monochrome graphite with black as the strong colour and one orange accent (`#ea580c`); Hanken Grotesk; full-width layout
-- Layout follows the Skot hero and Cadence storefront references; components adapted from EasyUI (easyui.site, MIT): Expandable Search, Sheet, Animated Number; the clothing rail is the Clothing Rail Hero component from 21st.dev (`src/components/ui/product-rail-gallery.tsx`)
+- Layout follows the Skot hero and Cadence storefront references; components adapted from EasyUI (easyui.site, MIT): Search (now fixed width), Sheet, Animated Number; the clothing rail is the Clothing Rail Hero component from 21st.dev (`src/components/ui/product-rail-gallery.tsx`)
 - Respects `prefers-reduced-motion`; form fields are 16px so iOS does not zoom
 
 ## Image credits

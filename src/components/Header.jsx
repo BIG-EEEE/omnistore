@@ -25,13 +25,13 @@ export default function Header({ cartCount = 0, onOpenCart, query, onQuery }) {
 
   return (
     <header className="sticky top-0 z-[45] bg-canvas px-4 py-3 sm:px-8 lg:px-12">
-      <nav className="grid grid-cols-[1fr_auto_1fr] items-center gap-4" aria-label="Primary">
+      <nav className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4" aria-label="Primary">
         <div className="flex items-center gap-4">
-          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white xl:hidden">
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white min-[1440px]:hidden">
             {open ? <X className="size-[18px]" /> : <Menu className="size-[18px]" />}
           </button>
-          <ExpandableSearch value={query} onChange={onQuery} className="hidden sm:flex" />
-          <ul className="hidden items-center gap-7 pl-2 text-sm text-ink xl:flex">
+          <ExpandableSearch value={query} onChange={onQuery} placeholder="Search" className="hidden w-44 shrink-0 md:flex" />
+          <ul className="hidden items-center gap-6 whitespace-nowrap pl-2 text-sm text-ink min-[1440px]:flex">
             {links.map((l) => (
               <li key={l.label}>
                 <a href={l.href} className="py-2 transition-colors hover:text-muted">{l.label}</a>
@@ -60,13 +60,13 @@ export default function Header({ cartCount = 0, onOpenCart, query, onQuery }) {
         </div>
       </nav>
 
-      <div className="mt-3 sm:hidden">
-        <ExpandableSearch value={query} onChange={onQuery} collapsedWidth={9999} expandedWidth={9999} className="w-full" />
+      <div className="mt-3 md:hidden">
+        <ExpandableSearch value={query} onChange={onQuery} className="w-full" />
       </div>
 
       <AnimatePresence>
         {open && (
-          <motion.ul initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }} className="mt-3 rounded-3xl bg-surface p-2 xl:hidden">
+          <motion.ul initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }} className="mt-3 rounded-3xl bg-surface p-2 min-[1440px]:hidden">
             {links.map((l) => (
               <li key={l.label}>
                 <a href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-2xl px-4 text-base transition-colors hover:bg-canvas">{l.label}</a>
