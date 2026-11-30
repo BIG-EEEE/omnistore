@@ -29,7 +29,7 @@ export default function App() {
         : [...c, { id: product.id, title: product.title, price: product.price, image: product.image, qty: 1 }],
     )
   const inc = (id) => setCart((c) => c.map((i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i)))
-  const dec = (id) => setCart((c) => c.flatMap((i) => (i.id !== id ? [i] : i.qty > 1 ? [{ ...i, qty: i.qty - 1 }] : [])))
+  const dec = (id) => setCart((c) => c.map((i) => (i.id === id ? { ...i, qty: i.qty - 1 } : i)).filter((i) => i.qty > 0))
   const remove = (id) => setCart((c) => c.filter((i) => i.id !== id))
 
   return (
@@ -45,7 +45,7 @@ export default function App() {
             <h2 className="text-2xl font-medium tracking-tight">{text ? `Results for "${query.trim()}"` : active === 'All' ? 'All gadgets' : active}</h2>
             <span className="text-sm tabular-nums text-muted">{visible.length}</span>
           </div>
-          <ProductGrid products={visible} onAdd={addToCart} cartQty={cartQty} query={query.trim()} />
+          <ProductGrid products={visible} onAdd={addToCart} cartQty={cartQty} query={query.trim()} category={active} onClearSearch={() => setQuery('')} />
         </section>
         <ClothingSection />
       </main>

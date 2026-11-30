@@ -67,10 +67,10 @@ export default function CartSheet({ open, onOpenChange, cart, onInc, onDec, onRe
             <span className="text-sm text-muted">Subtotal</span>
             <AnimatedNumber value={total} decimals={2} prefix="$" className="text-2xl font-medium" />
           </div>
-          <button type="button" disabled={cart.length === 0} className="min-h-12 w-full rounded-xl bg-ink text-sm font-medium text-white transition hover:bg-black active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" disabled aria-describedby="checkout-note" className="min-h-12 w-full cursor-not-allowed rounded-xl bg-ink text-sm font-medium text-white opacity-50">
             Checkout
           </button>
-          <p className="text-center text-xs text-muted">Checkout arrives in Week 4. This is a practice store.</p>
+          <p id="checkout-note" className="text-center text-xs text-muted">Checkout is a later milestone and is not available yet. This is a practice store.</p>
         </SheetFooter>
       </SheetContent>
     </Sheet>

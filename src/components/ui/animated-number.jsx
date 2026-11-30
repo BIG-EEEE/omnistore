@@ -33,14 +33,16 @@ export default function AnimatedNumber({ value, decimals = 0, prefix = '', suffi
   const text = `${value < 0 ? '-' : ''}${grouped}${decPart !== undefined ? '.' + decPart : ''}`
 
   return (
-    <span className={cn('inline-flex items-baseline tracking-tight tabular-nums', className)} aria-label={`${prefix}${text}${suffix}`}>
-      {prefix && <span className="mr-0.5">{prefix}</span>}
+    <span className={cn('inline-flex items-baseline tracking-tight tabular-nums', className)}>
+      {/* The rolling digits are decoration; screen readers get the plain value. */}
+      <span className="sr-only">{`${prefix}${text}${suffix}`}</span>
+      {prefix && <span className="mr-0.5" aria-hidden="true">{prefix}</span>}
       <span className="inline-flex items-baseline overflow-hidden" aria-hidden="true">
         {text.split('').map((char, i) => (
           <DigitColumn key={`${i}-${/[,.-]/.test(char) ? char : 'n'}`} digit={char} />
         ))}
       </span>
-      {suffix && <span className="ml-0.5">{suffix}</span>}
+      {suffix && <span className="ml-0.5" aria-hidden="true">{suffix}</span>}
     </span>
   )
 }

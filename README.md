@@ -1,6 +1,6 @@
 # OmniStore
 
-A multi-category, single-store e-commerce storefront homepage, built for the SkillMe internship (Week 1). Static, no backend.
+A multi-category, single-store e-commerce storefront, built for the SkillMe internship (Week 1: homepage, Week 2: shopping cart and search with state). Static, no backend.
 
 ## Technologies
 React 18, Vite 5, JavaScript (JSX), Tailwind CSS v4, Framer Motion, lucide-react, npm.
@@ -10,10 +10,21 @@ React 18, Vite 5, JavaScript (JSX), Tailwind CSS v4, Framer Motion, lucide-react
 - Hero: the Vespa Rally 200 as a cut-out breaking out of a curved panel
 - "Shop by category" circles that double as the product filter
 - Product grid (9 products) with wishlist heart, rating and an add-to-cart button
-- Cart drawer with quantity controls, remove and a running subtotal (state lives in `App`, passed down as props)
+- Cart drawer with quantity controls, remove and a running subtotal (see Week 2 below)
 - Clothing line: pieces hanging from a rail on hangers; brush along it, drag a hanger, click to lift a piece and turn it to see the back (keyboard: arrows, Home, End, Enter, Esc)
 - "On sale" badge on cards whose product has `onSale: true`
 - Image fallback when a source fails to load
+
+## Week 2: shopping cart and search with state
+All state lives in `App.jsx` (`useState`) and reaches the components through props. Nothing is stored twice.
+- **Cart:** `const [cart, setCart] = useState([])`, each item `{ id, title, price, image, qty }`. Add, plus, minus and remove all return a new array (`map`, `filter`, spread); nothing is mutated.
+- **Add to cart** on every product card. Adding the same product raises its quantity, with no duplicate row. The card shows how many are in the cart and confirms each add with a tick and a screen-reader announcement.
+- **Cart drawer:** image, title, plus and minus (reaching zero removes the item), remove button, line price, empty state. Escape closes it and focus stays inside while it is open.
+- **Subtotal and header count are derived** with `cart.reduce()` on every render. The header shows the total quantity (1 headphone + 2 phones = 3), not the number of rows.
+- **Search:** a controlled input that filters by product title as you type, case-insensitive and by partial match. It works together with the category circles. If nothing matches, the message names the search and the category and offers a Clear search button.
+- **Checkout** is a disabled placeholder. It is a later milestone, not part of Week 2.
+
+Not part of Week 2 and not built: API data, routing, product pages, context, localStorage, checkout.
 
 ## Run locally
 ```bash

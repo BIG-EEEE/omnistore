@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Heart, Plus, Star } from 'lucide-react'
 import SmartImage from './SmartImage'
@@ -11,12 +11,17 @@ export default function ProductCard({ product, onAdd, qty = 0 }) {
   const { title, price, category, image, rating, onSale } = product
   const [saved, setSaved] = useState(false)
   const [flash, setFlash] = useState(false)
+  const timer = useRef(null)
   const inCart = qty > 0
 
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  // One timer per card: clicking again restarts the "added" tick instead of stacking timers.
   const add = () => {
     onAdd?.(product)
     setFlash(true)
-    setTimeout(() => setFlash(false), 900)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setFlash(false), 900)
   }
 
   return (
@@ -50,6 +55,7 @@ export default function ProductCard({ product, onAdd, qty = 0 }) {
             <p className="text-xl font-medium tabular-nums tracking-tight">{money(price)}</p>
             {inCart && <p className="mt-0.5 text-xs text-white/70">{qty} in cart</p>}
           </div>
+          <span role="status" className="sr-only">{flash ? `${title} added to cart. ${qty} in cart.` : ''}</span>
           <button
             type="button"
             onClick={add}

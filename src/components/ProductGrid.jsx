@@ -1,11 +1,17 @@
 import ProductCard from './ProductCard'
 
-export default function ProductGrid({ products, onAdd, cartQty = {}, query = '' }) {
+export default function ProductGrid({ products, onAdd, cartQty = {}, query = '', category = 'All', onClearSearch }) {
   if (products.length === 0) {
+    const where = category === 'All' ? '' : ` in ${category}`
     return (
-      <p className="rounded-[2rem] bg-card py-16 text-center text-muted">
-        {query ? `No products found for "${query}".` : 'No products found.'}
-      </p>
+      <div role="status" className="rounded-[2rem] bg-card px-6 py-16 text-center">
+        <p className="text-muted">{query ? `No products found for "${query}"${where}.` : `No products found${where}.`}</p>
+        {query && onClearSearch && (
+          <button type="button" onClick={onClearSearch} className="mt-4 min-h-11 rounded-full bg-ink px-6 text-sm font-medium text-white transition hover:bg-black active:scale-[0.98]">
+            Clear search
+          </button>
+        )}
+      </div>
     )
   }
   return (
