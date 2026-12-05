@@ -51,6 +51,8 @@ export interface ClothingRailHeroProps extends React.ComponentProps<"section"> {
   hanger?: "wood" | "matte" | "none";
   labels?: ClothingRailHeroLabels;
   onOpenChange?: (index: number | null) => void;
+  /** Rendered in the detail view under the facts (for example an add-to-cart button). */
+  renderAction?: (item: RailGarment) => React.ReactNode;
 }
 
 const VB_W = 200;
@@ -533,6 +535,7 @@ export function ClothingRailHero({
   hanger = "wood",
   labels = DEFAULT_LABELS,
   onOpenChange,
+  renderAction,
   className,
   ...rest
 }: ClothingRailHeroProps) {
@@ -1047,6 +1050,7 @@ export function ClothingRailHero({
           total={count}
           hanger={hanger}
           labels={labels}
+          renderAction={renderAction}
           reduced={reduced}
           source={() => turns.current[openIndex]?.getBoundingClientRect() ?? null}
           onLift={(lift) => setLifted(lift ? openIndex : null)}
@@ -1057,13 +1061,14 @@ export function ClothingRailHero({
   );
 }
 
-function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLift, onClose }: {
+function Detail({ uid, item, index, total, hanger, labels, renderAction, reduced, source, onLift, onClose }: {
   uid: string;
   item: RailGarment;
   index: number;
   total: number;
   hanger: "wood" | "matte" | "none";
   labels: ClothingRailHeroLabels;
+  renderAction?: (item: RailGarment) => React.ReactNode;
   reduced: boolean;
   source: () => DOMRect | null;
   onLift: (lifted: boolean) => void;
@@ -1218,6 +1223,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
               {item.details.map((detail) => <li key={detail} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{detail}</li>)}
             </ul>
           )}
+          {renderAction && <div className="mt-1 flex justify-center md:justify-start">{renderAction(item)}</div>}
           <div role="group" aria-label={`${labels.front} / ${labels.back}`} className="mt-2 inline-flex justify-center gap-6 md:justify-start">
             {(["front", "back"] as const).map((face) => (
               <button key={face} type="button" aria-pressed={side === face} onClick={() => turnTo(face)} className={`relative pb-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${side === face ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
