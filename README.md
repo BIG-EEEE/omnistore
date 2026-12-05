@@ -1,9 +1,9 @@
 # OmniStore
 
-A multi-category, single-store e-commerce storefront, built for the SkillMe internship (Week 1: homepage, Week 2: shopping cart and search with state). Static, no backend.
+A single-store e-commerce storefront built for the SkillMe internship (Weeks 1 to 4: homepage, cart and search, real API data with routing, global cart with checkout). No backend; no real payments.
 
 ## Technologies
-React 18, Vite 5, JavaScript (JSX), Tailwind CSS v4, Framer Motion, lucide-react, npm.
+React 18, Vite 5, JavaScript (JSX), React Router, React Context, localStorage, DummyJSON API, Tailwind CSS v4, Framer Motion, lucide-react, npm.
 
 ## Week 1 features
 - Responsive header with a search pill (Ctrl/Cmd + K) that filters the products as you type, a cart pill and a mobile menu
@@ -24,7 +24,7 @@ All state lives in `App.jsx` (`useState`) and reaches the components through pro
 - **Search:** a controlled input that filters by product title as you type, case-insensitive and by partial match. It works together with the category circles. If nothing matches, the message names the search and the category and offers a Clear search button.
 - **Checkout** is a disabled placeholder. It is a later milestone, not part of Week 2.
 
-Not part of Week 2 and not built: API data, routing, product pages, context, localStorage, checkout.
+In Week 2 the cart lived in `App.jsx` as `useState`; Week 4 moved it into Context (below).
 
 ### Week 2 screenshots
 Adding products: the header count updates and each card shows how many are in the cart (1 iPhone, 2 headphones = 3 items).
@@ -42,6 +42,24 @@ Search and category filter together: Gaming selected, "headphone" typed, one res
 ### Header
 The search is a fixed-width pill, so focusing or typing never moves the links or the logo (focus shows as a white fill and a ring). The logo stays centred; the full link row shows from 1440px up, and below that the menu button opens the links.
 
+## Week 3: real products, routing and product pages
+- **DummyJSON:** the grid loads `https://dummyjson.com/products?limit=30` inside `useEffect` (`src/hooks/useAsync.js`, `src/services/products.js`). It checks `response.ok`, shows a skeleton while loading, and shows an error panel with a "Try again" button when the request fails. The page is never blank.
+- **Normalising:** `normalizeProduct()` maps DummyJSON fields (`thumbnail`, `images`, `discountPercentage`, ...) onto the shape the cards already used, and drops records missing an id, title or price. The "On sale" badge shows for products with a discount of 15% or more.
+- **Categories** are built from the loaded products, so they always match the data. They work together with search.
+- **Routes (React Router):** `/` store, `/product/:id` product page, `/checkout`, `/order-confirmed`, `*` Not Found. Cards link to their product page without a page reload.
+- **Product page:** reads `useParams()`, fetches `https://dummyjson.com/products/:id`, shows images, title, price, category, description and rating, has loading and error states, uses the same add-to-cart as the grid, and works on a direct URL or refresh. An unknown id shows the Not Found page.
+- The hero and the clothing rail still use local featured content (`src/data`); they are not part of the API grid.
+
+## Week 4: global cart, persistence and checkout
+- **`src/context/CartContext.jsx`:** `CartProvider` and `useCart()` expose `cart`, `addToCart`, `removeFromCart`, `updateQuantity`, `clearCart`, `totalItems` and `totalPrice` (derived with `reduce()`, never stored). The header, product cards, product page, cart drawer and checkout read the cart from context; no cart data is passed as props.
+- **localStorage:** the cart is saved under the key `cart` and loaded on start. Corrupted JSON, wrong-shaped data or blocked storage fall back to an empty cart. Clearing the cart clears storage too.
+- **Checkout (`/checkout`):** full name, phone, address and pincode as controlled inputs with labels. All fields are required, the phone must be exactly 10 digits and the pincode exactly 6; errors show beside each field, input is kept when validation fails, and an empty cart cannot be checked out.
+- **Order confirmation:** a valid order gets a fake order number, the cart is cleared, and an "Order placed" page shows the number and the summary. No payment is taken.
+- **Coupon (optional):** `SKILLME10` takes 10% off.
+
+## Testing
+Checked by hand in Chrome against the dev server: search, categories, add and add-again, quantity changes, header count, persistence across reloads, product page by click and by direct URL, browser back, Not Found, API-failure error and retry, corrupted `cart` storage, checkout validation errors, coupon, order confirmation, and cart cleared after the order. `npm run build` succeeds. There is no automated test suite.
+
 ## Run locally
 ```bash
 npm install
@@ -52,6 +70,10 @@ npm run build    # production build into dist/
 ## Structure
 ```
 src/
+├── context/     CartContext.jsx
+├── hooks/       useAsync.js
+├── pages/       Home, ProductDetail, Checkout, OrderConfirmation, NotFound
+├── services/    products.js (DummyJSON fetch and normalising)
 ├── components/  Header, Hero, CategorySection, ProductCard, ProductGrid, ClothingSection, CartSheet, Footer, SmartImage
 │   └── ui/      animated-number, expandable-search, sheet, clothing-rail (EasyUI-based)
 ├── data/        products.js, categories.js, clothing.js
@@ -60,7 +82,7 @@ src/
 ├── App.jsx
 └── main.jsx
 ```
-Every component lives in its own file and receives its data through props; the data files hold all products and text.
+Every component lives in its own file. Product data comes from the API; the cart comes from context.
 
 ## Design notes
 - Quiet monochrome graphite with black as the strong colour and one orange accent (`#ea580c`); Hanken Grotesk; full-width layout
@@ -78,4 +100,4 @@ Product photos are from Unsplash (free licence). The clothing cut-outs come with
 Full-page captures: `screenshots/desktop-full.png`, `screenshots/mobile-full.png`.
 
 ## Deployment
-Live: https://omnistore-ten.vercel.app (Vercel, Vite preset, build `npm run build`, output `dist`).
+Vercel, Vite preset, build `npm run build`, output `dist`. `vercel.json` rewrites every path to `index.html` so direct links such as `/product/5` work. The earlier live URL is https://omnistore-ten.vercel.app; it has not been re-checked for the Week 3 and 4 build.
