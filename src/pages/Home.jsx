@@ -9,7 +9,9 @@ import { categoryLabel, fetchProducts } from '../services/products'
 
 function GridSkeleton() {
   return (
-    <div role="status" aria-label="Loading products" className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+    <div role="status" aria-label="Loading products">
+      <p className="mb-4 text-sm text-muted">Loading products...</p>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
       {Array.from({ length: 10 }, (_, i) => (
         <div key={i} className="animate-pulse rounded-[1.75rem] bg-card p-3">
           <div className="aspect-[1/1.02] rounded-[1.25rem] bg-tile" />
@@ -18,7 +20,7 @@ function GridSkeleton() {
           <div className="mt-6 h-6 w-1/4 rounded bg-tile" />
         </div>
       ))}
-      <span className="sr-only">Loading products…</span>
+      </div>
     </div>
   )
 }

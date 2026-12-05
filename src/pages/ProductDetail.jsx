@@ -15,7 +15,7 @@ function Skeleton() {
     <div role="status" aria-label="Loading product" className="grid animate-pulse gap-6 lg:grid-cols-2">
       <div className="aspect-square rounded-[2rem] bg-card" />
       <div className="space-y-4 py-4"><div className="h-5 w-1/4 rounded bg-card" /><div className="h-10 w-3/4 rounded bg-card" /><div className="h-8 w-1/5 rounded bg-card" /><div className="h-24 rounded bg-card" /></div>
-      <span className="sr-only">Loading product…</span>
+      <p className="text-sm text-muted lg:col-span-2">Loading product...</p>
     </div>
   )
 }
