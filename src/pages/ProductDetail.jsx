@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, Minus, Plus, Star } from 'lucide-react'
 import SmartImage from '../components/SmartImage'
+import ProductCard from '../components/ProductCard'
 import { ErrorPanel } from './Home'
 import NotFound from './NotFound'
 import { useCart } from '../context/CartContext'
 import useAsync from '../hooks/useAsync'
-import { categoryLabel, fetchProduct } from '../services/products'
+import { categoryLabel, fetchProduct, fetchProducts } from '../services/products'
 import { cn, money } from '../lib/utils'
 
 function Skeleton() {
@@ -24,6 +25,7 @@ export default function ProductDetail() {
   const navigate = useNavigate()
   const { cart, addToCart, updateQuantity } = useCart()
   const { data: product, loading, error, reload } = useAsync((signal) => fetchProduct(id, signal), id)
+  const { data: all } = useAsync(fetchProducts, 'list')
   const [shot, setShot] = useState(0)
   const [flash, setFlash] = useState(false)
 
@@ -33,6 +35,9 @@ export default function ProductDetail() {
   if (error === 'not-found') return <NotFound />
   const inCart = product ? cart.find((i) => i.id === product.id) : null
   const images = product?.images ?? []
+  // Recommendations: the same category first, then anything else, never the product being viewed.
+  const others = product && all ? all.filter((p) => p.id !== product.id) : []
+  const recommended = [...others.filter((p) => p.category === product?.category), ...others.filter((p) => p.category !== product?.category)].slice(0, 4)
 
   const add = () => {
     addToCart(product)
@@ -88,6 +93,15 @@ export default function ProductDetail() {
               )}
               <span role="status" className="sr-only">{flash ? `${product.title} added to cart.` : ''}</span>
             </div>
+          </div>
+        </div>
+      )}
+
+      {product && !error && recommended.length > 0 && (
+        <div className="mt-12" aria-labelledby="rec-title" role="region">
+          <h2 id="rec-title" className="mb-5 text-2xl font-medium tracking-tight">You may also like</h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            {recommended.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         </div>
       )}

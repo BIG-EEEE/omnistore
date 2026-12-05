@@ -48,7 +48,8 @@ The search is a fixed-width pill, so focusing or typing never moves the links or
 - **Categories** are built from the loaded products, so they always match the data. They work together with search.
 - **Routes (React Router):** `/` store, `/product/:id` product page, `/checkout`, `/order-confirmed`, `*` Not Found. Cards link to their product page without a page reload.
 - **Product page:** reads `useParams()`, fetches `https://dummyjson.com/products/:id`, shows images, title, price, category, description and rating, has loading and error states, uses the same add-to-cart as the grid, and works on a direct URL or refresh. An unknown id shows the Not Found page.
-- The hero and the clothing rail still use local featured content (`src/data`); they are not part of the API grid.
+- **Recommendations:** the product page ends with "You may also like": four other products, same category first.
+- The hero and the clothing rail still use local featured content (`src/data`); they are not part of the API grid. Lifting a clothing piece shows an "Add to cart" button that uses the same cart (clothing ids are strings such as `bone-tee`, so they never clash with the numeric API ids).
 
 ## Week 4: global cart, persistence and checkout
 - **`src/context/CartContext.jsx`:** `CartProvider` and `useCart()` expose `cart`, `addToCart`, `removeFromCart`, `updateQuantity`, `clearCart`, `totalItems` and `totalPrice` (derived with `reduce()`, never stored). The header, product cards, product page, cart drawer and checkout read the cart from context; no cart data is passed as props.
