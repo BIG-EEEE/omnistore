@@ -1,8 +1,9 @@
 import ProductCard from './ProductCard'
+import { categoryLabel } from '../services/products'
 
-export default function ProductGrid({ products, onAdd, cartQty = {}, query = '', category = 'All', onClearSearch }) {
+export default function ProductGrid({ products, query = '', category = 'All', onClearSearch }) {
   if (products.length === 0) {
-    const where = category === 'All' ? '' : ` in ${category}`
+    const where = category === 'All' ? '' : ` in ${categoryLabel(category)}`
     return (
       <div role="status" className="rounded-[2rem] bg-card px-6 py-16 text-center">
         <p className="text-muted">{query ? `No products found for "${query}"${where}.` : `No products found${where}.`}</p>
@@ -17,7 +18,7 @@ export default function ProductGrid({ products, onAdd, cartQty = {}, query = '',
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
       {products.map((p) => (
-        <ProductCard key={p.id} product={p} onAdd={onAdd} qty={cartQty[p.id] ?? 0} />
+        <ProductCard key={p.id} product={p} />
       ))}
     </div>
   )

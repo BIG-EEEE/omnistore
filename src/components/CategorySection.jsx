@@ -1,4 +1,5 @@
 import SmartImage from './SmartImage'
+import { categoryLabel } from '../services/products'
 import { cn } from '../lib/utils'
 
 /* "Shop by category" as on the Cadence storefront: a round thumbnail and a label per category. The thumbnail is
@@ -19,7 +20,7 @@ export default function CategorySection({ categories, products, active, onSelect
               <span className={cn('size-20 overflow-hidden rounded-full bg-tile ring-2 ring-offset-4 ring-offset-canvas transition-shadow duration-200 sm:size-24', isActive ? 'ring-ink' : 'ring-transparent group-hover:ring-line')}>
                 <SmartImage src={thumbFor(c)} alt="" className="size-full object-cover" />
               </span>
-              <span className={cn('text-sm leading-tight', isActive ? 'font-medium text-ink' : 'text-muted')}>{c}</span>
+              <span className={cn('text-sm leading-tight', isActive ? 'font-medium text-ink' : 'text-muted')}>{categoryLabel(c)}</span>
             </button>
           )
         })}
