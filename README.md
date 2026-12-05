@@ -58,6 +58,16 @@ The search is a fixed-width pill, so focusing or typing never moves the links or
 - **Order confirmation:** a valid order gets a fake order number, the cart is cleared, and an "Order placed" page shows the number and the summary. No payment is taken.
 - **Coupon (optional):** `SKILLME10` takes 10% off.
 
+### Week 3 screenshots
+![Products loaded from DummyJSON](screenshots/week3-1-products-from-api.jpg)
+![Product detail page](screenshots/week3-2-product-detail-page.jpg)
+![Recommended products](screenshots/week3-3-recommended-products.jpg)
+
+### Week 4 screenshots
+![Cart drawer fed by CartContext](screenshots/week4-1-cart-context-drawer.jpg)
+![Checkout validation](screenshots/week4-2-checkout-validation.jpg)
+![Order placed](screenshots/week4-3-order-placed.jpg)
+
 ## Testing
 Checked by hand in Chrome against the dev server: search, categories, add and add-again, quantity changes, header count, persistence across reloads, product page by click and by direct URL, browser back, Not Found, API-failure error and retry, corrupted `cart` storage, checkout validation errors, coupon, order confirmation, and cart cleared after the order. `npm run build` succeeds. There is no automated test suite.
 
@@ -101,4 +111,4 @@ Product photos are from Unsplash (free licence). The clothing cut-outs come with
 Full-page captures: `screenshots/desktop-full.png`, `screenshots/mobile-full.png`.
 
 ## Deployment
-Vercel, Vite preset, build `npm run build`, output `dist`. `vercel.json` rewrites every path to `index.html` so direct links such as `/product/5` work. The earlier live URL is https://omnistore-ten.vercel.app; it has not been re-checked for the Week 3 and 4 build.
+Vercel, Vite preset, build `npm run build`, output `dist`. `vercel.json` rewrites every path to `index.html` so direct links such as `/product/5` work. Live: https://omnistore-ten.vercel.app (Weeks 1 to 4, deployed and checked: direct product URL, add to cart, checkout and order confirmation).
